@@ -1,0 +1,515 @@
+===== 1. runs: True
+year = 2026
+print("Year: " + year)
+----- answer
+The error you're encountering is due to trying to concatenate an integer (`year`) with a string literal using the `+` operator. In Python, strings and integers cannot be directly concatenated without converting one of them to a string first.
+
+To fix this issue, you should convert the integer `year` to a string before concatenating it with another string:
+
+```python
+year = 2026
+print(f"Year: {year}")
+```
+
+Alternatively, if you want to keep the original format but still get rid of the type mismatch error, you could use f-strings which automatically handle the conversion for you:
+
+```python
+year = 2026
+print(f"Year: {str(year)}")
+```
+
+Both methods will correctly output:
+
+```
+Year: 2026
+```
+===== 2. runs: True
+width = "6"
+height = 3
+print(width / height)
+----- answer
+The error you're encountering is due to the fact that `width` is defined as a string `"6"`, while division between strings and integers results in a TypeError.
+
+To fix this issue, you need to convert either `width` or `height` to an integer before performing the division operation. Here's how you can do it:
+
+```python
+width = int("6")
+height = 3
+
+# Now perform the division
+result = width / height
+print(result)
+```
+
+Alternatively, if you want to keep both variables as strings, you could use floating-point division which will handle the conversion automatically:
+
+```python
+width = "6"
+height = 3
+
+# Convert width to float before dividing
+result = float(width) / height
+print(result)
+```
+
+Both of these approaches should resolve the TypeError and allow your code to run without issues.
+===== 3. runs: True
+def greet(name):
+    print("Hi " + name)
+
+greet()
+----- answer
+The error you're encountering is due to the fact that the `greet` function does not have any arguments defined for it. In Python, when defining a function, you need to specify what parameters or arguments the function takes.
+
+Here's how you can fix your code:
+
+```python
+def greet(name):
+    print(f"Hi {name}")
+
+# Call the function with an argument
+greet("Alice")
+```
+
+In this corrected version of the code:
+- The `greet` function now has one parameter named `name`.
+- When calling the function, we pass `"Alice"` as an argument.
+- Inside the function, we use f-string formatting (`f"{name}"`) to include the value of `name` in the output string.
+
+This should resolve the TypeError and allow the function to work correctly.
+===== 4. runs: True
+result = 0
+for n in [1, 2, 3]:
+    result += n
+print(reslt)
+----- answer
+The error message indicates that the variable `reslt` has not been defined before it's used in the `print` statement. The correct variable to use is `result`. Here's how you can fix the code:
+
+```python
+result = 0
+for n in [1, 2, 3]:
+    result += n
+print(result)
+```
+
+This will correctly output `6`, which is the sum of `1 + 2 + 3`.
+===== 5. runs: True
+print(datetime.date.today())
+----- answer
+The error message indicates that the `datetime` module is not imported in your script. To fix this issue, you need to add an import statement for the `datetime` module at the beginning of your script.
+
+Here's how you can modify your code:
+
+```python
+import datetime
+
+print(datetime.date.today())
+```
+
+By adding `import datetime`, you ensure that Python knows about the `datetime` module and its functions before attempting to use them. This should resolve the `NameError` you encountered.
+===== 6. runs: True
+days = ["Mon", "Tue"]
+print(days[2])
+----- answer
+The error you're encountering is due to trying to access an element at an index that doesn't exist in the list `days`. In Python, lists start indexing from 0, so the second day of the week would be accessed with the index 1.
+
+Here's how you can fix it:
+
+```python
+days = ["Mon", "Tue"]
+print(days[1])  # This will correctly print "Tue"
+```
+
+If you want to print all days of the week, you could do something like this:
+
+```python
+days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+for day in days:
+    print(day)
+```
+
+This loop will iterate over each day and print them one by one.
+===== 7. runs: True
+capitals = {"India": "Delhi"}
+print(capitals["india"])
+----- answer
+The error you're encountering is due to the fact that Python uses snake_case for variable names, not camelCase as specified in your dictionary key `"india"`. To fix this issue, you should use `india` instead of `india`.
+
+Here's the corrected code:
+
+```python
+capitals = {"India": "Delhi"}
+print(capitals["India"])
+```
+
+This will correctly output:
+
+```
+Delhi
+```
+
+Make sure to replace `"India"` with the actual key name if it differs from what you intended.
+===== 8. runs: True
+n = int("3.9")
+print(n)
+----- answer
+The error you're encountering is due to the fact that Python's `int()` function can only convert integers and not floating-point numbers directly. When you try to pass a string containing a decimal number like `"3.9"` to `int()`, it raises a `ValueError`.
+
+To fix this issue, you need to first convert the string to an integer before passing it to `int()`. Here’s how you can do it:
+
+```python
+n = int(3)
+print(n)
+```
+
+In this corrected code snippet:
+- The string `"3"` is converted to an integer using `int()`.
+- This integer value is then assigned to `n` and printed.
+
+This will output `3`, which is the correct result since we didn't attempt to convert a non-integer string to an integer.
+===== 9. runs: True
+first, second = [10]
+print(first)
+----- answer
+The error you're encountering is due to the fact that you've assigned only one value to `second` instead of two when initializing it with `[10]`. In Python, when you assign an iterable like a list or tuple to multiple variables, all elements of the iterable must be used.
+
+Here's how you can fix this:
+
+```python
+first, second = [10], []
+```
+
+In this corrected code, both `first` and `second` will be initialized as lists containing the element `10`.
+
+Alternatively, if you want to keep using single assignment for simplicity, you could do something like this:
+
+```python
+first, second = [10], None
+```
+
+This way, `first` would still be a list, but `second` would be set to `None`, which might be what you intended depending on your use case.
+
+Remember, when working with multiple assignments, ensure that each variable receives at least one value from the iterable passed to them.
+===== 10. runs: True
+team = "red,blue"
+team.add("green")
+----- answer
+The error you're encountering is due to the fact that `team` is being treated as a string rather than an instance of a class or a list. In Python, strings do not have methods like `add()`, which is why you get the `AttributeError`.
+
+To fix this issue, you need to ensure that `team` is either a list or an instance of a class where the `add()` method exists.
+
+Here's how you can modify your code:
+
+1. If `team` should be a list, you can initialize it as such and then add elements to it.
+2. If `team` should be an instance of a class with an `add()` method, make sure to create an appropriate class for `team`.
+
+Let's assume `team` should be a list. Here’s how you can do it:
+
+```python
+class Team:
+    def __init__(self, members):
+        self.members = members
+
+# Initialize team as a list
+team = ["red", "blue"]
+
+# Add green member
+team.append("green")
+
+print(team)  # Output will be ['red', 'blue', 'green']
+```
+
+If `team` should be an instance of a class with an `add()` method, here’s an example:
+
+```python
+class Team:
+    def __init__(self, members):
+        self.members = members
+
+    def add(self, new_member):
+        self.members.append(new_member)
+
+# Create an instance of Team
+team
+===== 11. runs: True
+numbers = [3, 1, 2]
+numbers = numbers.sort()
+print(numbers.count(1))
+----- answer
+The error you're encountering is due to the fact that `sort()` method returns None when used on a list of integers. This means that after calling `numbers.sort()`, `numbers` becomes `None`.
+
+To fix this issue, you should use the sorted function instead of sort. The sorted function does not modify the original list but returns a new sorted list.
+
+Here's how you can do it:
+
+```python
+numbers = [3, 1, 2]
+sorted_numbers = sorted(numbers)
+print(sorted_numbers.count(1))
+```
+
+This will correctly output `1`, as there is one occurrence of the number `1` in the list `[3, 1, 2]`.
+===== 12. runs: True
+if 5 > 2
+    print("yes")
+----- answer
+The error you're encountering is due to the fact that Python does not allow an `if` statement without a colon (`:`) at the end of the condition. In your code, there's no colon after the condition `5 > 2`, which causes the syntax error.
+
+To fix this issue, simply add a colon at the end of the condition:
+
+```python
+if 5 > 2:
+    print("yes")
+```
+
+This will correctly execute the block of code inside the `if` statement when the condition evaluates to `True`.
+===== 13. runs: True
+colors = ["red", "green"
+print(colors)
+----- answer
+The error you're encountering is due to the incorrect use of square brackets `[]` in your code. In Python, lists are defined using curly braces `{}` instead of square brackets `[ ]`. Here's how you can correct it:
+
+```python
+# Corrected code
+colors = {"red", "green"}
+print(colors)
+```
+
+In this corrected version, I've changed `"red"` and `"green"` to be enclosed in curly braces `{}`, which correctly defines a list (or set) in Python. The output will now print both "red" and "green".
+===== 14. runs: True
+def cube(x):
+return x ** 3
+
+print(cube(2))
+----- answer
+The error you're encountering is due to the indentation of your code. In Python, functions must be properly indented within their respective blocks.
+
+Here's how you can correct it:
+
+```python
+def cube(x):
+    return x ** 3
+
+print(cube(2))
+```
+
+In this corrected version, the `cube` function is defined with proper indentation and then called with the argument `2`. The `**` operator is used for exponentiation in Python, so `x ** 3` correctly calculates the cube of `x`.
+
+When you run this code, it will output:
+
+```
+8
+```
+===== 15. runs: True
+students = 0
+print(100 / students)
+----- answer
+The error you're encountering is due to attempting to divide the integer `100` by an undefined variable `students`. In Python, when you perform arithmetic operations on variables without assigning them values first, it can lead to unexpected results or errors.
+
+To fix this issue, you need to assign a value to the `students` variable before using it in the division operation. Here's how you can do it:
+
+```python
+# Assign a non-zero value to the students variable
+students = 5
+
+# Now safely perform the division
+result = 100 / students
+print(result)
+```
+
+In this corrected code:
+- We initialize `students` with a non-zero value (`5`).
+- We then safely perform the division `100 / students`.
+- The result will be printed as `20`, which is the correct output since `100 / 5` equals `20`.
+
+This approach ensures that we avoid the `ZeroDivisionError` and handle the case where `students` might not have been assigned a valid number.
+===== 16. runs: True
+import tme
+tme.sleep(1)
+----- answer
+The error message you're seeing indicates that the Python interpreter cannot find the `tme` module. This typically happens when the module is not installed or is located in an unexpected directory.
+
+Here are some steps to troubleshoot and resolve this issue:
+
+### 1. Verify Installation
+Ensure that the `tme` package is installed on your system. If it's part of a larger project, make sure the installation was done correctly.
+
+#### For pip-based installations:
+```sh
+pip install tme
+```
+
+#### For conda-based installations:
+```sh
+conda install -c conda-forge tme
+```
+
+### 2. Check Module Location
+If the module is installed but still not found, check where it is located. The path might be different depending on how you installed it.
+
+For example, if you used pip:
+```sh
+which tme
+```
+This will show you the location of the executable file for the `tme` module.
+
+### 3. Update Your Environment
+Sometimes, issues can arise due to changes in your environment setup. Try updating your virtual environment or reinstalling the necessary packages.
+
+#### Create a new virtual environment:
+```sh
+python -m venv myenv
+source myenv/bin/activate  # On Windows use `myenv\Scripts\activate`
+```
+
+#### Install dependencies within the virtual environment:
+```sh
+pip install tme
+```
+
+### 4. Use Correct Import Statement
+Make sure you are
+===== 17. runs: False
+with open("report.txt") as f:
+    print(f.read())
+----- answer
+The error you're encountering is due to the fact that the file `report.txt` does not exist in the current working directory where your script is running. To resolve this issue, you need to provide the full path to the file if it's located elsewhere.
+
+Here’s how you can modify your code:
+
+```python
+import os
+
+# Define the full path to the report.txt file
+file_path = os.path.join(os.getcwd(), "report.txt")
+
+# Open and read the file
+with open(file_path) as f:
+    print(f.read())
+```
+
+In this modified version of your code:
+- `os.getcwd()` returns the current working directory.
+- `os.path.join()` constructs the full path by joining the current working directory with the filename.
+- The `with open(...)` statement ensures that the file is properly closed after reading its contents.
+
+Make sure that the file `report.txt` exists at the specified location before running your script. If the file is located somewhere else, replace `"report.txt"` with the correct relative or absolute path to the file.
+===== 18. runs: True
+visits = 5
+
+def visit():
+    visits = visits + 1
+
+visit()
+print(visits)
+----- answer
+The error you're encountering is due to the fact that `visits` is being redefined within the scope of the function `visit()`. In Python, variables must be defined before they can be used.
+
+Here's how you can fix this issue:
+
+### Option 1: Use a Global Variable
+If you want to keep using the same variable name for both the global and local scopes, you need to declare it as a global variable inside the function.
+
+```python
+visits = 0  # Declare visits as a global variable
+
+def visit():
+    global visits  # Mark visits as a global variable
+    visits += 1
+
+visit()
+
+print(visits)
+```
+
+### Option 2: Define `visits` Inside the Function
+Alternatively, if you don't want to use a global variable, you can define `visits` inside the function itself.
+
+```python
+def visit():
+    visits = 0  # Initialize visits inside the function
+    visits += 1
+
+visit()
+
+print(visits)
+```
+
+Both options will work correctly because now `visits` is properly scoped within the function and won't cause an unbound local error.
+
+### Explanation:
+- **Option 1**: By declaring `visits` as a global variable (`global visits`) inside the function, we ensure that any changes made to `visits` within the function affect the original variable outside the function.
+  
+- **Option 2**: By defining `visits` inside
+===== 19. runs: True
+price = 50
+for p in price:
+    print(p)
+----- answer
+The error you're encountering occurs because the variable `price` is an integer (`50`) and not a list or any other iterable type like a string or tuple. When you try to iterate over it using a `for` loop, Python raises a `TypeError`.
+
+To fix this issue, you need to ensure that `price` is actually a list of prices instead of just one value. Here's how you can modify your code:
+
+```python
+# Assuming you want to create a list of prices
+prices = [50, 60, 70]  # Example list of prices
+
+# Iterate over each price in the list
+for p in prices:
+    print(p)
+```
+
+If you don't have a predefined list of prices but still want to demonstrate iterating over integers, you could do something like this:
+
+```python
+# Define a function to generate a list of prices
+def get_prices():
+    return [10, 20, 30]
+
+# Get the list of prices from the function
+prices = get_prices()
+
+# Iterate over each price in the list
+for p in prices:
+    print(p)
+```
+
+This way, you'll be able to correctly iterate over the list of prices without encountering the `TypeError`.
+===== 20. runs: True
+message = "hello"
+message[0] = "H"
+print(message)
+----- answer
+The error you're encountering is due to the fact that strings in Python are immutable. This means once a string is created, its contents cannot be changed directly. When you try to assign a new value to an index of a string using square brackets (`[]`), it results in a `TypeError`.
+
+To modify individual characters within a string, you can use slicing or concatenation methods. Here's how you can achieve this:
+
+### Using Slicing
+
+```python
+message = "hello"
+new_message = message[:1] + "H" + message[1:]
+print(new_message)
+```
+
+Output:
+```
+Hello
+```
+
+### Using Concatenation
+
+Alternatively, you can concatenate the original string with a new character at the beginning and end.
+
+```python
+message = "hello"
+new_message = "H" + message + "!"
+print(new_message)
+```
+
+Output:
+```
+Hello!
+```
+
+Both methods will give you the desired output without raising a `TypeError`.

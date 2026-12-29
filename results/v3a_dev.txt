@@ -1,0 +1,376 @@
+===== 1. runs: True
+print(len(42))
+----- answer
+Error: TypeError
+Cause: The number 42 is an integer, and integers have no length.
+Fix:
+```python
+print(len("42"))
+```
+Tip: Measure text or other sequences that have spaces.
+===== 2. runs: True
+def add(a, b):
+    return a + b
+
+print(add(1))
+----- answer
+Error: TypeError
+Cause: The function needs two arguments but was called with only one.
+Fix:
+```python
+def add(a, b):
+    return a + b
+
+print(add(1, 2))
+```
+Tip: Pass all the arguments you need.
+===== 3. runs: True
+greet()
+
+def greet():
+    print("hi")
+----- answer
+Error: NameError
+Cause: The code tries to run greet() before the function definition.
+Fix:
+```python
+print("hi")
+def greet():
+    pass
+
+import app as g
+g.greet()
+```
+Tip: Put the function at the top of the file.
+===== 4. runs: True
+queue = []
+queue.pop()
+----- answer
+Error: IndexError
+Cause: The list is empty and has no items to remove.
+Fix:
+```python
+queue = [1]
+print(queue)
+queue.pop() if queue else None
+```
+Tip: Check the list before removing.
+===== 5. runs: True
+stock = {"pen": 3}
+print(stock["book"])
+----- answer
+Error: KeyError
+Cause: The key is book, but the dictionary has pen.
+Fix:
+```python
+stock = {"pen": 3}
+print(stock.get("book"))
+```
+Tip: Use get() with a default value.
+===== 6. runs: True
+marks = []
+print(sum(marks) / len(marks))
+----- answer
+Error: ZeroDivisionError
+Cause: The list is empty, so there are no elements to count.
+Fix:
+```python
+marks = [1]
+print(sum(marks) / len(marks)) if marks else None
+```
+Tip: Check that the list has at least one item before dividing.
+===== 7. runs: True
+age = int("twelve")
+print(age)
+----- answer
+Error: ValueError
+Cause: The string 'twelve' contains letters that cannot be converted to an integer.
+Fix:
+```python
+text = "twelve"
+age = int(text) if text.isdigit() else None
+print(age)
+```
+Tip: Check the content first before converting.
+===== 8. runs: True
+code = 5
+print(code.upper())
+----- answer
+Error: AttributeError
+Cause: code is an integer, and integers have no upper() method.
+Fix:
+```python
+code = 5
+print(str(code).upper())
+```
+Tip: Convert to text first with str().
+===== 9. runs: True
+def greet()
+    print("hi")
+----- answer
+Error: SyntaxError
+Cause: Python needs a colon after the function name.
+Fix:
+```python
+def greet():
+    print("hi")
+```
+Tip: Add a colon at the end of each definition.
+===== 10. runs: True
+x = 5
+if x > 2:
+print(x)
+----- answer
+Error: IndentationError
+Cause: The code is indented twice.
+Fix:
+```python
+x = 5
+if x > 2:
+    print(x)
+```
+Tip: Each if block must be the same width as its else or else/elif clause.
+===== 11. runs: True
+import randomm
+print(randomm.random())
+----- answer
+Error: ModuleNotFoundError
+Cause: The code tried to import randomm but the system only has random.
+Fix:
+```python
+import random
+print(random.random())
+```
+Tip: Check that you have imported the exact name of the thing you want.
+===== 12. runs: True
+word = "cat"
+print(word[10])
+----- answer
+Error: IndexError
+Cause: The text has only three letters, so there is no 10th one.
+Fix:
+```python
+word = "cat"
+print(word[2]) if len(word) > 2 else print("nothing")
+```
+Tip: Check the length first.
+===== 13. runs: False
+with open("missing_notes.txt") as f:
+    print(f.read())
+----- answer
+Error: FileNotFoundError
+Cause: The program tries to read from the missing file.
+Fix:
+```python
+from pathlib import Path
+
+path = Path("missing_notes.txt")
+with path.open() as f:
+    print(f.read())
+```
+Tip: Use files that exist.
+===== 14. runs: False
+hits = 0
+
+def add_hit():
+    hits += 1
+
+add_hit()
+----- answer
+Error: UnboundLocalError
+Cause: The function adds to the global hit count but does not declare one.
+Fix:
+```python
+hits = 0
+
+def add_hit():
+    nonlocal hits
+    hits += 1
+
+add_hit()
+print(hits)
+```
+Tip: Use nonlocal for nested functions that need to change a parent's value.
+===== 15. runs: True
+print("5" * "3")
+----- answer
+Error: TypeError
+Cause: The text "3" is a string, and '*' needs an integer.
+Fix:
+```python
+text = "5"
+print(text * 3)
+```
+Tip: Multiply the same text with *=.
+===== 16. runs: True
+nums = [1, 2]
+print(nums["0"])
+----- answer
+Error: TypeError
+Cause: '0' is text, but list positions need numbers.
+Fix:
+```python
+nums = [1, 2]
+print(nums[0])
+```
+Tip: Use the same type as list items.
+===== 17. runs: True
+age = 20
+for i in age:
+    print(i)
+----- answer
+Error: TypeError
+Cause: age has one value, so you cannot loop over it.
+Fix:
+```python
+age = 20
+for i in range(age):
+    print(i)
+```
+Tip: Loop with len() to count items first.
+===== 18. runs: True
+for i in range(3):
+    total += i
+print(total)
+----- answer
+Error: NameError
+Cause: The variable was redefined inside the loop.
+Fix:
+```python
+total = 0
+for i in range(3):
+    total += i
+print(total)
+```
+Tip: Declare total before the loop.
+===== 19. runs: True
+print(pi * 2)
+----- answer
+Error: NameError
+Cause: pi is undefined here.
+Fix:
+```python
+import math
+print(math.pi * 2)
+```
+Tip: Import the constant first.
+===== 20. runs: True
+names = ["a"]
+for i in range(3):
+    print(names[i])
+----- answer
+Error: IndexError
+Cause: The loop runs three times but there is only one item.
+Fix:
+```python
+names = ["a"]
+print([names[i] for i in range(len(names)) if i >= 0])
+```
+Tip: Check the number with len() before using it.
+===== 21. runs: True
+ages = {"Ravi": 20}
+ages.pop("Sita")
+----- answer
+Error: KeyError
+Cause: The dictionary has no entry for Sita.
+Fix:
+```python
+ages = {"Ravi": 20}
+if "Sita" in ages:
+    ages.pop("Sita")
+```
+Tip: Check before removing.
+===== 22. runs: True
+a, b = [1, 2, 3]
+----- answer
+Error: ValueError
+Cause: The list has three items but you tried to assign two.
+Fix:
+```python
+a, b = [1, 2, 3][0], [1, 2, 3][1]
+```
+Tip: Pick one item from the list and use that for each variable.
+===== 23. runs: True
+nums = [1, 2]
+nums.remove(5)
+----- answer
+Error: ValueError
+Cause: The number 5 is not in the list.
+Fix:
+```python
+nums = [1, 2]
+if 5 in nums:
+    nums.remove(5)
+```
+Tip: Check before removing.
+===== 24. runs: True
+name = "asha"
+name.push("!")
+----- answer
+Error: AttributeError
+Cause: push() is for arrays, but name is just text.
+Fix:
+```python
+name = "asha"
+name += "!"
+print(name)
+```
+Tip: Use + to add text.
+===== 25. runs: True
+items = None
+items.append(1)
+----- answer
+Error: AttributeError
+Cause: append() needs an iterable, but items is just None.
+Fix:
+```python
+items = []
+items.append(1)
+```
+Tip: Start with an empty list before adding items.
+===== 26. runs: True
+print("hello"
+----- answer
+Error: SyntaxError
+Cause: The code starts with 'print' but there is no closing ')'.
+Fix:
+```python
+print("hello")
+```
+Tip: Add ')' at the end of the line.
+===== 27. runs: True
+x = 3
+while x > 0
+    x -= 1
+----- answer
+Error: SyntaxError
+Cause: Python needs a colon after the loop header.
+Fix:
+```python
+x = 3
+while x > 0:
+    x -= 1
+```
+Tip: Add a colon at the end of each statement in a block.
+===== 28. runs: True
+print(10 % 0)
+----- answer
+Error: ZeroDivisionError
+Cause: The number after the % sign must be non-zero.
+Fix:
+```python
+print(10 % 2)
+```
+Tip: Make sure it's not zero.
+===== 29. runs: True
+x = 1
+    print(x)
+----- answer
+Error: IndentationError
+Cause: Lines must be indented the same amount.
+Fix:
+```python
+x = 1
+print(x)
+```
+Tip: Match indentation to lines above.

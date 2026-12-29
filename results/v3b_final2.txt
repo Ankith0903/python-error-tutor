@@ -1,0 +1,272 @@
+===== 1. runs: True
+year = 2026
+print("Year: " + year)
+----- answer
+Error: TypeError
+Cause: The string is concatenated with an integer.
+Fix:
+```python
+year = 2026
+print(f"Year: {year}")
+```
+Tip: Wrap the value in curly braces.
+===== 2. runs: True
+width = "6"
+height = 3
+print(width / height)
+----- answer
+Error: TypeError
+Cause: width is text, so you can't divide it by an integer.
+Fix:
+```python
+width = 6
+height = 3
+print(width // height)
+```
+Tip: Use the same type for both numbers.
+===== 3. runs: True
+def greet(name):
+    print("Hi " + name)
+
+greet()
+----- answer
+Error: TypeError
+Cause: The function needs an argument.
+Fix:
+```python
+def greet(name="world"):
+    print(f"Hi {name}")
+
+greet()
+```
+Tip: Use the default value of None or a string.
+===== 4. runs: True
+result = 0
+for n in [1, 2, 3]:
+    result += n
+print(reslt)
+----- answer
+Error: NameError
+Cause: The variable was declared as result but printed reslt.
+Fix:
+```python
+result = 0
+for n in [1, 2, 3]:
+    result += n
+print(result)
+```
+Tip: Use the same name for both declaration and printing.
+===== 5. runs: True
+print(datetime.date.today())
+----- answer
+Error: NameError
+Cause: The code needs the datetime module.
+Fix:
+```python
+from datetime import date
+print(date.today())
+```
+Tip: Import modules before using their names.
+===== 6. runs: True
+days = ["Mon", "Tue"]
+print(days[2])
+----- answer
+Error: IndexError
+Cause: days has two items but you tried to get the third.
+Fix:
+```python
+days = ["Mon", "Tue"]
+print(days[1])
+```
+Tip: Check how many items there are with len().
+===== 7. runs: True
+capitals = {"India": "Delhi"}
+print(capitals["india"])
+----- answer
+Error: KeyError
+Cause: The key is india but you used capitals['india'].
+Fix:
+```python
+capitals = {"India": "Delhi"}
+print(capitals["India"])
+```
+Tip: Use the exact name of the key.
+===== 8. runs: True
+n = int("3.9")
+print(n)
+----- answer
+Error: ValueError
+Cause: The string contains a decimal point.
+Fix:
+```python
+n = float("3.9")
+print(int(n))
+```
+Tip: Convert to float first.
+===== 9. runs: False
+first, second = [10]
+print(first)
+----- answer
+Error: ValueError
+Cause: There is only one value in the list.
+Fix:
+```python
+first, _ = [10]
+print(first)
+```
+Tip: Use an underscore for unused variables.
+===== 10. runs: True
+team = "red,blue"
+team.add("green")
+----- answer
+Error: AttributeError
+Cause: The string is immutable and cannot be changed.
+Fix:
+```python
+team = "red,blue"
+team += ",green"
+print(team)
+```
+Tip: Use concatenation with + or extend().
+===== 11. runs: True
+numbers = [3, 1, 2]
+numbers = numbers.sort()
+print(numbers.count(1))
+----- answer
+Error: AttributeError
+Cause: The list is sorted and then the count method is called on None.
+Fix:
+```python
+numbers = [3, 1, 2]
+sorted_numbers = sorted(numbers)
+print(sorted_numbers.count(1))
+```
+Tip: Sort before counting.
+===== 12. runs: True
+if 5 > 2
+    print("yes")
+----- answer
+Error: SyntaxError
+Cause: The colon is missing after the condition.
+Fix:
+```python
+if 5 > 2:
+    print('yes')
+```
+Tip: Add a colon at the end of each statement.
+===== 13. runs: True
+colors = ["red", "green"
+print(colors)
+----- answer
+Error: SyntaxError
+Cause: The list starts with 'green', but the closing bracket is missing.
+Fix:
+```python
+colors = ["red", "green"]
+print(colors)
+```
+Tip: Add brackets for all lists and tuples.
+===== 14. runs: True
+def cube(x):
+return x ** 3
+
+print(cube(2))
+----- answer
+Error: IndentationError
+Cause: The indentation is incorrect.
+Fix:
+```python
+def cube(x):
+    return x ** 3
+
+print(cube(2))
+```
+Tip: Match the indentation of code blocks to their parent lines.
+===== 15. runs: True
+students = 0
+print(100 / students)
+----- answer
+Error: ZeroDivisionError
+Cause: The variable has no value.
+Fix:
+```python
+students = 5
+print(100 / students)
+```
+Tip: Set the variable before using it.
+===== 16. runs: True
+import tme
+tme.sleep(1)
+----- answer
+Error: ModuleNotFoundError
+Cause: The code tries to run the function from an unknown library.
+Fix:
+```python
+from time import sleep
+
+sleep(1)
+```
+Tip: Use the correct name for imported functions.
+===== 17. runs: False
+with open("report.txt") as f:
+    print(f.read())
+----- answer
+Error: FileNotFoundError
+Cause: The program tries to read from the file before it is opened.
+Fix:
+```python
+with open("report.txt") as f:
+    text = f.read()
+print(text)
+```
+Tip: Read first and then use the data.
+===== 18. runs: False
+visits = 5
+
+def visit():
+    visits = visits + 1
+
+visit()
+print(visits)
+----- answer
+Error: UnboundLocalError
+Cause: The function changes the global variable.
+Fix:
+```python
+visits = 0
+
+def visit():
+    visits += 1
+
+visit()
+print(visits)
+```
+Tip: Use the same name for the parameter and the variable inside the function.
+===== 19. runs: True
+price = 50
+for p in price:
+    print(p)
+----- answer
+Error: TypeError
+Cause: The loop variable must be a sequence or set.
+Fix:
+```python
+price = 50
+for p in range(price):
+    print(p)
+```
+Tip: Use the same type as the target value.
+===== 20. runs: False
+message = "hello"
+message[0] = "H"
+print(message)
+----- answer
+Error: TypeError
+Cause: The string is immutable.
+Fix:
+```python
+text = "hello"
+text[0] = "H"
+print(text)
+```
+Tip: Use uppercase letters for variables.

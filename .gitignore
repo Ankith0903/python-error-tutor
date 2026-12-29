@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+models/*
+!models/adapter_v3b/
+models/adapter_v3b/training_args.bin
